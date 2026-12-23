@@ -1,0 +1,52 @@
+name: linksmith
+x-app: &app
+  image: linksmith:local
+  build: .
+  restart: unless-stopped
+  mem_limit: 448m
+  depends_on:
+    db:
+      condition: service_healthy
+  environment:
+    DB_HOST: db
+    DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+    PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-http://localhost:8091}
+    TRUST_PROXY: "true"
+    ALLOWED_HOSTS: ${ALLOWED_HOSTS:-}
+  healthcheck:
+    test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/actuator/health/readiness || exit 1"]
+    interval: 10s
+    timeout: 4s
+    retries: 4
+    start_period: 40s
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: linksmith
+      POSTGRES_DB: linksmith
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+    volumes:
+      - data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U linksmith -d linksmith"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  api1: *app
+  api2: *app
+  gateway:
+    image: haproxy:3.2-alpine
+    restart: unless-stopped
+    depends_on:
+      api1:
+        condition: service_started
+      api2:
+        condition: service_started
+    ports:
+      - "127.0.0.1:8091:8080"
+    volumes:
+      - ./haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+volumes:
+  data: {}

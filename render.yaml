@@ -1,0 +1,37 @@
+databases:
+  - name: linksmith-db
+    region: oregon
+    plan: free
+    databaseName: linksmith
+    user: linksmith
+    postgresMajorVersion: "17"
+    ipAllowList: []
+
+services:
+  - type: web
+    name: linksmith-vs
+    runtime: docker
+    region: oregon
+    plan: free
+    healthCheckPath: /actuator/health/readiness
+    envVars:
+      - key: DB_HOST
+        fromDatabase:
+          name: linksmith-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: linksmith-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: linksmith-db
+          property: database
+      - key: DB_USER
+        fromDatabase:
+          name: linksmith-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: linksmith-db
+          property: password
