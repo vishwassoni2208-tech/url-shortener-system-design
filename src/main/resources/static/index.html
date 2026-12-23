@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#faf9ff">
+  <meta name="description" content="Shorten a long URL, choose a custom alias and download a QR code in seconds.">
+  <title>Linksmith — URL shortener &amp; QR codes</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="preload" as="font" href="/fonts/jakarta.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="sprites" aria-hidden="true">
+ <symbol id="link" viewBox="0 0 24 24"><path d="m10 13.7a4.6 4.6 0 0 0 6.6 0l4.1-4.1a4.65 4.65 0 0 0-6.6-6.55l-2.3 2.3m.4 13.3-2.3 2.3a4.65 4.65 0 0 1-6.6-6.55l4.1-4.1a4.6 4.6 0 0 1 6.6 0"/></symbol>
+ <symbol id="qr" viewBox="0 0 24 24"><rect x="3" y="3" width="6.5" height="6.5" rx="1"/><rect x="14.5" y="3" width="6.5" height="6.5" rx="1"/><rect x="3" y="14.5" width="6.5" height="6.5" rx="1"/><path d="M14.5 15v-1h3m3.5 0v4h-3v3m-3.5-2v2M21 21h.1"/></symbol>
+ <symbol id="history" viewBox="0 0 24 24"><path d="M3.3 9A9 9 0 1 1 4 16m-1.5-12v5.4H8M12 7v5l3.2 1.9"/></symbol>
+ <symbol id="paste" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="5" rx="1.5"/><path d="M8 5H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/></symbol>
+ <symbol id="pen" viewBox="0 0 24 24"><path d="m4 15-1 6 6-1L21 8q1-1-2-4t-4-1Zm9-10 6 6"/></symbol>
+ <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 14h1m3 0h1m3 0h1m-9 3h1m3 0h1"/></symbol>
+ <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+ <symbol id="magic" viewBox="0 0 24 24"><path d="m3 18 12-12 3 3L5 22l-3-3Zm8-8 3 3m5-11v3m-1.5-1.5h3M6 3v5M3.5 5.5h5M19 14v5m-2.5-2.5h5"/></symbol>
+ <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2q4 3 8 3v6q0 7-8 11-8-4-8-11V5q4 0 8-3Z"/><path d="m8.5 11.7 2.5 2.5 4.5-4.6"/></symbol>
+ <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V4q0-2-2-2H4Q2 2 2 4v10q0 2 2 2h1"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+ <symbol id="github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 1a11 11 0 0 0-3.48 21.43c.55.1.75-.24.75-.53v-2.06c-3.06.66-3.7-1.3-3.7-1.3-.5-1.28-1.22-1.62-1.22-1.62-1-.68.08-.66.08-.66 1.1.08 1.68 1.13 1.68 1.13.98 1.68 2.57 1.2 3.2.92.1-.7.38-1.2.7-1.47-2.44-.28-5.01-1.22-5.01-5.44 0-1.2.43-2.19 1.13-2.96-.11-.28-.49-1.4.11-2.92 0 0 .93-.3 3.03 1.13A10.5 10.5 0 0 1 12 6.28c.94 0 1.88.12 2.75.37 2.1-1.43 3.02-1.13 3.02-1.13.6 1.52.22 2.64.11 2.92.71.77 1.14 1.76 1.14 2.96 0 4.23-2.57 5.15-5.02 5.43.4.34.75 1.01.75 2.04v3.03c0 .29.2.64.76.53A11 11 0 0 0 12 1Z"/></symbol>
+</svg>
+<header class="wrap">
+  <a class="brand" href="/"><img src="/mark.svg" width="38" height="38" alt="">Linksmith</a>
+  <nav aria-label="Main">
+    <button data-open="guide">How it works</button>
+    <button data-open="api">API docs</button>
+    <button class="outlined" data-open="library"><svg><use href="#history"/></svg>My links</button>
+  </nav>
+</header>
+<main>
+  <div class="hero">
+    <h1>Short links. <span>Big reach.<svg viewBox="0 0 340 24" aria-hidden="true" preserveAspectRatio="none"><path d="M5 18Q139-8 334 13Q157 2 57 18" fill="#ffdb56" stroke="#ffdb56" stroke-width="5" stroke-linecap="round"/></svg></span></h1>
+    <p>Turn long URLs into short, shareable links and QR codes.</p>
+  </div>
+  <div class="workspace">
+    <img class="art runner" src="/runner.svg" alt="">
+    <img class="art plane" src="/plane.svg" alt="">
+    <section class="card" aria-label="Link creator">
+      <form id="editor" novalidate>
+        <div class="tabs" role="group" aria-label="Output format">
+          <button type="button" aria-pressed="true" id="shortMode"><svg><use href="#link"/></svg>Short link</button>
+          <button type="button" aria-pressed="false" id="qrMode"><svg><use href="#qr"/></svg>QR code</button>
+        </div>
+        <label for="destination">Destination URL</label>
+        <div class="field">
+          <svg><use href="#link"/></svg>
+          <input type="url" id="destination" autocomplete="off" spellcheck="false" placeholder="Paste your long URL here" required maxlength="2048" aria-describedby="notice">
+          <button type="button" id="clipboard" aria-label="Paste"><svg><use href="#paste"/></svg><span>Paste</span></button>
+        </div>
+        <div class="options">
+          <button type="button" id="custom" aria-expanded="false" aria-controls="extra"><svg><use href="#pen"/></svg>Custom alias<svg class="chevron"><use href="#down"/></svg></button>
+          <label class="expiry"><svg><use href="#calendar"/></svg><span id="expiryText">Set expiry</span><svg class="chevron"><use href="#down"/></svg>
+            <select id="expire" aria-label="Set expiry">
+              <option value="">No expiry set</option>
+              <option value="1">1 day</option>
+              <option value="7">7 days</option>
+              <option value="30">30 days</option>
+            </select>
+          </label>
+        </div>
+        <div id="extra" class="expand">
+          <div><div class="field"><span id="prefix"></span><input id="alias" disabled maxlength="32" placeholder="your-alias" aria-label="Custom alias" autocapitalize="none" spellcheck="false"></div>
+          <small>Use 3–32 letters, numbers, hyphens or underscores.</small></div>
+        </div>
+        <p role="alert" id="notice"></p>
+        <button class="primary" id="submit"><svg><use href="#magic"/></svg><span>Shorten link</span></button>
+      </form>
+      <section id="result" hidden aria-live="polite">
+        <h2 id="ready" tabindex="-1">Your short link is ready</h2>
+        <p id="original"></p>
+        <div id="codeBox" hidden><img id="qrImage" alt="QR code for your new short link" width="190" height="190"></div>
+        <div class="field"><a id="shortUrl" target="_blank" rel="noopener noreferrer"></a><button id="copyLink"><svg><use href="#copy"/></svg>Copy</button></div>
+        <div class="actions"><button class="outlined" id="again">Create another</button><button class="primary" id="showQR"><svg><use href="#qr"/></svg>Show QR code</button><a class="primary" id="save" hidden>Download PNG</a></div>
+      </section>
+    </section>
+    <p class="hint"><svg><use href="#shield"/></svg>No sign-up required<span>·</span>Free to use</p>
+  </div>
+</main>
+<footer class="wrap">
+  <span id="health" aria-live="polite">Checking service</span>
+  <div><button class="smallGuide" data-open="guide">How it works</button><button class="smallGuide" data-open="api">API docs</button>
+    <a href="https://github.com/vishwassoni2208-tech/url-shortener-system-design#architecture" target="_blank" rel="noopener" class="design">System design</a>
+    <a href="https://github.com/vishwassoni2208-tech/url-shortener-system-design" target="_blank" rel="noopener" aria-label="GitHub repository"><svg><use href="#github"/></svg><span>GitHub</span></a>
+  </div>
+</footer>
+<dialog id="guide" aria-labelledby="guideTitle">
+  <h2 id="guideTitle">How it works</h2>
+  <ol>
+    <li><b>Paste a destination.</b> Enter a public website address. Keep private documents and sign-in links out of public short links.</li>
+    <li><b>Make it yours.</b> Set an optional alias or expiry. Leave the alias blank for an automatic eight-character code.</li>
+    <li><b>Share it.</b> Copy the link or download a QR code. Both take visitors to the same destination until the link expires.</li>
+  </ol>
+  <p>Linksmith stores the destination on the server. Your recent links list stays in this browser.</p>
+</dialog>
+<dialog id="api" aria-labelledby="apiTitle">
+  <h2 id="apiTitle">API docs</h2>
+  <h3>Create a short link</h3><code>POST /api/links</code>
+  <pre>Content-Type: application/json
+
+{
+  "url": "https://example.org/articles/spring",
+  "alias": "spring-notes",
+  "expiresInDays": 7
+}</pre>
+  <p>Only the URL is required. Expiry can be 1, 7 or 30 days. A successful request returns 201 and a <code>shortUrl</code>. An alias conflict returns 409.</p>
+  <h3>Open a link</h3><code>GET /{code}</code>
+  <p>Returns a 302 redirect, or 404 for an expired or missing code.</p>
+  <h3>Download the QR code</h3><code>GET /api/links/{code}/qr</code><p>Returns a 512 × 512 PNG.</p>
+</dialog>
+<dialog id="library" aria-labelledby="libTitle">
+  <h2 id="libTitle">My links</h2>
+  <p>Your last 20 links on this browser. Removing one from this list keeps the link active.</p>
+  <div id="recent"></div>
+</dialog>
+<template id="closeButton"><button class="close" aria-label="Close"><svg><use href="#close"/></svg></button></template>
+<div id="toast" role="status"></div>
+</body>
+</html>
